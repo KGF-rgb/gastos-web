@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- "Aviso en pesos", el ícono de la app de Android (ic_frente.xml): un globo de mensaje con un $. -->
+  <rect width="108" height="108" fill="#14100B"/>
+  <g transform="translate(54 54) scale(0.95) translate(-54 -54)" fill="none" stroke-width="4.5">
+    <path stroke="#FFA028" stroke-linejoin="round" d="M32,30 H76 A8,8 0 0 1 84,38 V64 A8,8 0 0 1 76,72 H46 L34,82 L36,72 H32 A8,8 0 0 1 24,64 V38 A8,8 0 0 1 32,30 Z"/>
+    <path stroke="#F2E3C6" stroke-linecap="round" d="M62,43 C60,39 48,38 47,45 C46,52 62,50 61,58 C60,65 47,64 45,60 M54,36 V67"/>
+  </g>
+</svg>

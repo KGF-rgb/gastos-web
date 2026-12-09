@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14100B">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Gastos: el atajo de los SMS</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="contenido guia">
+    <h1 class="marca">GASTOS</h1>
+    <h2 class="titulo">El atajo que manda los SMS del banco</h2>
+    <p>En el iPhone ninguna app puede leer los SMS. La app Atajos sí puede actuar cuando llega uno: lo
+      manda al puente de tu hoja, que lo lee y lo guarda como gasto por clasificar. Lo que no es un aviso
+      de movimiento, como un código de seguridad, el puente lo descarta sin guardarlo.</p>
+    <p>Hace falta iOS 17 o más reciente. Se arma una automatización por banco: una para Bancolombia y otra
+      para Nequi.</p>
+
+    <h2 class="titulo">Antes de empezar</h2>
+    <ol>
+      <li>En esta app, <strong>Ajustes &gt; Crear el token para Atajos</strong>, y <strong>Copiar el token</strong>.</li>
+      <li>Ten a mano la URL de tu puente: la misma con que emparejaste la app (termina en <code>/exec</code>).</li>
+    </ol>
+
+    <h2 class="titulo">La automatización</h2>
+    <ol>
+      <li>Abre <strong>Atajos</strong>, pestaña <strong>Automatización</strong>, botón <strong>+</strong>.</li>
+      <li>Elige <strong>Mensaje</strong>.</li>
+      <li>En <strong>Remitente</strong>, elige el remitente de los SMS del banco: el número o nombre con que
+        te llegan los de Bancolombia (o los de Nequi en la segunda automatización).</li>
+      <li>En <strong>El mensaje contiene</strong> escribe <code>$</code>, para que solo corra con los que
+        traen un monto.</li>
+      <li>Marca <strong>Ejecutar inmediatamente</strong> y apaga <strong>Notificar al ejecutarse</strong>.
+        Toca <strong>Siguiente</strong> y luego <strong>Nuevo atajo en blanco</strong>.</li>
+      <li>Agrega la acción <strong>Obtener contenido de URL</strong>:
+        <ul>
+          <li>URL: la de tu puente;</li>
+          <li>toca <strong>Mostrar más</strong>; Método: <strong>POST</strong>; Cuerpo de la solicitud:
+            <strong>JSON</strong>;</li>
+          <li>agrega un campo de tipo <strong>Diccionario</strong> con la clave <code>captura</code>, y dentro
+            de él tres campos de texto:
+            <ul>
+              <li><code>token</code>: pega el token;</li>
+              <li><code>texto</code>: elige la variable <strong>Entrada del atajo</strong> (el contenido del mensaje);</li>
+              <li><code>remitente</code>: <code>Bancolombia</code> o <code>Nequi</code>.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>Toca <strong>OK</strong>. Repite todo para el otro banco.</li>
+    </ol>
+
+    <h2 class="titulo">Probarlo</h2>
+    <ol>
+      <li>Haz un pago pequeño o espera el siguiente SMS del banco.</li>
+      <li>En esta app, <strong>Pendientes</strong> y <strong>Actualizar</strong>: el gasto debe aparecer para
+        clasificar. Si tienes una regla para ese comercio, aparece ya clasificado en <strong>Recientes</strong>.</li>
+      <li>Si el iPhone pregunta antes de correr el atajo, revisa que esté marcado <strong>Ejecutar
+        inmediatamente</strong>. Hay reportes de que iOS a veces pregunta igual; en ese caso basta con tocar
+        <strong>Ejecutar</strong>.</li>
+    </ol>
+
+    <h2 class="titulo">Si se pierde el teléfono</h2>
+    <p>Desde un computador, en tu hoja: <strong>App de gastos &gt; Revocar el token de Atajos</strong>. Con
+      eso el atajo deja de poder escribir. Para volver, se crea un token nuevo en esta app y se pone en el atajo.</p>
+
+    <p><a href="./">Volver a la app</a></p>
+  </main>
+</body>
+</html>
